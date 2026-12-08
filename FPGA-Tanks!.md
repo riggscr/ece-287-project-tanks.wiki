@@ -23,7 +23,7 @@ three flags, they must land one more shot to win!
   * Move: `[I: FORWARD, L: ROTATE CLOCKWISE, J: ROTATE COUNTER-CLOCKWISE]`
   * Fire: `[O]`
 * **System Controls:**
-  * Reset Game: `[SW0]`
+  * Turn the game on/off: `[SW0]`
 ---
 ---
 
