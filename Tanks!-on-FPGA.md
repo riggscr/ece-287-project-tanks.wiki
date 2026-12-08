@@ -15,7 +15,7 @@ three flags, they must land one more shot to win!
 ---
 
 ## Quick Start & Controls
-* **Bitstream Flashing:** Brief instructions or a link to the setup guide to load the `.bit` / `.sof` file onto the board.
+* **HOW TO START:** [Project README](../blob/main/README.md)
 * **Player 1 Controls:**
   * Move: `[W: FORWARD, D: ROTATE CLOCKWISE, A: ROTATE COUNTER-CLOCKWISE]`
   * Fire: `[E]`
@@ -30,17 +30,17 @@ three flags, they must land one more shot to win!
 ## Wiki Navigation
 Use the sidebar or the links below to explore the technical documentation:
 
-1. **[[Problem Description]]** — Setting up the project in Vivado/Quartus, pin constraints (`.xdc`/`.qsf`), and synthesis.
-2. **[[Background Info]]** — Detailed breakdown of top-level modules, clock domains, and data paths.
-3. **[[Design Description]]** — VGA/HDMI timing, sprite memory layout (BRAM), and map rendering.
-4. **[[Results]]** — State machines, fixed-point movement, and bounding-box collision math.
-5. **[[Conclusion]]** — Controller protocols, debouncing logic, and sound synthesis.
-6. **[[Project Images]]** — Testbenches, waveform analysis, and hardware debugging tips.
-7. **[[Citations]]** — Lessons learned, timing closure notes, and planned features (e.g., AI bots, power-ups).
+1. **[[Problem Description]]** — What we wanted to create
+2. **[[Background Info]]** — Inspiration and what we used to get started
+3. **[[Design Description]]** — A description of our Verilog modules and how they work together to create our game
+4. **[[Results]]** — What we accomplished.
+5. **[[Conclusion]]** — What we learned and what we can do to improve our design.
+6. **[[Project Images]]** — A video demonstration and other related images.
+7. **[[Citations]]** — Sources we used to help us along the way.
 
 ---
 
 ## Contributors & Acknowledgments
 * **[Michael Elsass]** — PS/2 Keyboard control implementation / Game Logic Design
 * **[Charlie Riggs]** — Game Sprite Design / Game Logic Desig 
-* *Special thanks to [Dr. Peter Jameison and ].*
+* *Special thanks to [Dr. Peter Jamieson for providing the VGA skeleton and github user DinuDiana for the PS/2 Keyboard Modules].*
