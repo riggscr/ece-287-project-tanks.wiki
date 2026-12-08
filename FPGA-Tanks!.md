@@ -15,7 +15,7 @@ three flags, they must land one more shot to win!
 ---
 
 ## Quick Start & Controls
-* **HOW TO START:** [Our project's README file contains bootup instructions](../blob/main/README.md)
+* **HOW TO START:** [Our project's README file contains bootup instructions](../blob/tanks_beta/README.md)
 * **Player 1 Controls:**
   * Move: `[W: FORWARD, D: ROTATE CLOCKWISE, A: ROTATE COUNTER-CLOCKWISE]`
   * Fire: `[E]`
