@@ -32,8 +32,3 @@ Demonstration of the winning hit and end-of-game state.
 https://github.com/user-attachments/assets/7b7360f9-46ba-4ec2-95d4-1384c4943ba1
 
 ---
-
-### Additional Gameplay Demo
-https://github.com/user-attachments/assets/5196eb53-8dbd-4bc0-8231-210f116e3562
-
-[▶ Watch on YouTube](https://www.youtube.com/watch?v=1uruJRc3MsA)
