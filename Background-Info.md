@@ -6,6 +6,7 @@ To get our project up and running, we built upon the following open-source and c
 
 - **Dr. Peter Jamieson's Verilog VGA FPGA Modules (`VGA_ON_DE1_SOC_2024`):** Used as the foundation for driving VGA output and managing the frame buffer on the DE1-SoC board.
   - [Download `VGA_ON_DE1_SOC_2024.zip`](https://github.com/riggscr/ece-287-project-tanks/releases/download/vga-starter-modules/VGA_ON_DE1_SOC_2024.zip)
+  - [Dr. Peter Jamieson's Website](https://drpeterjamieson.com/)
 - **DinuDiana's Verilog PS/2 Keyboard Module:** Used as our reference and starting point for interfacing a PS/2 keyboard with the Altera/Intel DE1-SoC FPGA.
   - [DinuDiana/PS2-keyboard on GitHub](https://github.com/DinuDiana/PS2-keyboard)
 
