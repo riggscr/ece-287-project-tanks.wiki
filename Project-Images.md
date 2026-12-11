@@ -1,5 +1,5 @@
 ### Full Gameplay (`fullGameplay.mp4`)
-Complete two-player match showcasing full game mechanics on the FPGA VGA display, including tank movement, navigating around arena barriers, firing projectiles, and combat between the blue and red tanks.
+Recorded from a beta version of the game, this complete two-player match demonstrates full gameplay on the DE1-SoC FPGA VGA display and displays the usage of a PS/2 keyboard to control the tanks—including tank movement, navigating around arena barriers, firing projectiles, and combat between the blue and red tanks.
 
 https://github.com/user-attachments/assets/ce96e31e-a873-4ad3-bf33-b3edbc1a2954
 
