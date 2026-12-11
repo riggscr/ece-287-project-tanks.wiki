@@ -35,7 +35,7 @@ Use the sidebar or the links below to explore the technical documentation:
 3. **[[Design Description]]** — A description of our Verilog modules and how they work together to create our game
 4. **[[Results]]** — What we accomplished.
 5. **[[Conclusion]]** — What we learned and what we can do to improve our design.
-6. **[[Project Images]]** — A video demonstration and other related images.
+6. **[[Project Videos]]** — A video demonstration and other related images.
 7. **[[Citations]]** — Sources we used to help us along the way.
 
 ---
