@@ -6,7 +6,7 @@ Welcome to the official documentation for the **FPGA Tanks!**! This project is a
 
 ## Project Overview
 * **Concept:** We created a multiplayer PvP game where each player takes control of either a red or blue tank. Each player receives a flag in their own color when they destroy the opposing tank by shooting them. After a player receives
-three flags, they must land one more shot to win! 
+three flags, they must land one more shot to win a gold flag!
 * **Key Features:**
   * Our game runs entirely on the DE1-SoC FPGA board.
   * The games is controlled by a PS/2 keyboard that plugs directly into the DE1-SoC.
