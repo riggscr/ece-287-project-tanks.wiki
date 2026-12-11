@@ -5,6 +5,8 @@ Our project is inspired by **Combat**, the classic 1977 tank battle game release
 
 *Figure 1: Gameplay screenshot of **Combat** (1977) on the Atari 2600, designed and programmed by Larry Wagner and Joe Decuir (published by Atari, Inc.). Image source: [Wikipedia — Combat (video game)](https://en.wikipedia.org/wiki/Combat_(video_game)).*
 
+While we recognize that the original Atari 2600 *Combat* featured three game modes—tanks, helicopters, and fighter jets—along with a variety of selectable barrier layouts, we chose to focus strictly on the tank combat mode with a single arena layout due to time constraints and our relative inexperience and newness to Verilog hardware design.
+
 ## Starter Modules & References
 To get our project up and running, we built upon the following open-source and course-provided Verilog modules:
 
