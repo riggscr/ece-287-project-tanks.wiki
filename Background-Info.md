@@ -1,6 +1,10 @@
 ## Inspiration
 Our project is inspired by **Combat**, the classic 1977 tank battle game released for the Atari 2600. Our goal was to recreate its two-player tank combat experience directly in hardware on an FPGA.
 
+![Combat on the Atari 2600](https://github.com/user-attachments/assets/1e0f96ff-24a9-4053-8f0e-56cd587b1c39)
+
+*Figure 1: Gameplay screenshot of **Combat** (1977) on the Atari 2600, designed and programmed by Larry Wagner and Joe Decuir (published by Atari, Inc.). Image source: [Wikipedia — Combat (video game)](https://en.wikipedia.org/wiki/Combat_(video_game)).*
+
 ## Starter Modules & References
 To get our project up and running, we built upon the following open-source and course-provided Verilog modules:
 
