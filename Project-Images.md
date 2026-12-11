@@ -29,6 +29,6 @@ https://github.com/user-attachments/assets/c4c50e63-5204-4ec1-aa94-0774a66c99cf
 ### Ending the Game (`end_game.mp4`)
 Demonstration of the winning hit and end-of-game state.
 
-[Download `end_game.mp4` (16.7 MB)](https://github.com/riggscr/ece-287-project-tanks/releases/download/vga-starter-modules/end_game.mp4)
+https://github.com/user-attachments/assets/52ae645c-30f4-4307-a81f-9e11c42290da
 
 ---
