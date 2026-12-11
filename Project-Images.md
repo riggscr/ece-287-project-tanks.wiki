@@ -27,7 +27,7 @@ https://github.com/user-attachments/assets/6b6e0849-5c61-47f6-98b0-a59061127446
 ---
 
 ### Ending the Game (`end_game.mp4`)
-Demonstration of the winning hit and end-of-game state.
+Demonstration of the red tank (with three red flags) landing the winning fourth hit on the blue tank, triggering the hit-spin animation and awarding the gold victory flag while freezing the end screen. Pressing Backspace then performs a complete game reset, clearing all score flags and returning both tanks to their starting positions for a new match.
 
 https://github.com/user-attachments/assets/52ae645c-30f4-4307-a81f-9e11c42290da
 
