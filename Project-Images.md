@@ -19,10 +19,10 @@ https://github.com/user-attachments/assets/9ebb5393-8069-42cb-b46a-5f1708328e8a
 
 ---
 
-### Red Tank Firing at Blue Tank (`redFiringBlue.mp4`)
-Combat demonstration showing the red tank aiming and firing projectiles to hit the blue tank.
+### Hit-Spin Animation (`tank_spin.mp4`)
+Demonstration of the blue tank hitting the red tank, triggering the classic Atari Combat-style hit-spin animation before resetting.
 
-https://github.com/user-attachments/assets/c4c50e63-5204-4ec1-aa94-0774a66c99cf
+https://github.com/user-attachments/assets/6b6e0849-5c61-47f6-98b0-a59061127446
 
 ---
 
