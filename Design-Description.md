@@ -40,6 +40,7 @@ In `vga_driver_to_frame_buf.v`, a scancode decoder tracks both **make** (press) 
 | Rotate Counter-Clockwise | `A` | `0x1C` | `J` | `0x3B` |
 | Rotate Clockwise | `D` | `0x23` | `L` | `0x4B` |
 | Fire Projectile | `E` | `0x24` | `O` | `0x44` |
+| Reset Match (After Game Over) | `Backspace` | `0x66` | `Backspace` | `0x66` |
 
 Onboard LEDs (`LEDR[9:0]`) expose `scan_code`, `ignore_next`, and `scan_ready` for hardware debugging.
 
@@ -76,7 +77,7 @@ Each tank can fire one active `1 × 1` virtual-pixel bullet at a time (`bluebull
 - **Hit-Spin & Match Reset:**
   - Scoring a hit increments the opponent's score, locks player input, and triggers a **60-frame (~1 second) spin animation** on the destroyed tank.
   - Points `1–3` illuminate team-colored flags; reaching **4 points** awards a **gold victory flag** (`#FEAE34`).
-  - After the spin completes, a normal point triggers `SOFT_RST` (clears only the interior playfield, redraws barriers, and resets tank positions while keeping the HUD/scores). Reaching 4 points triggers `game_reset` → `INIT` → `HARD_RST` to start a fresh match.
+  - After the spin completes, a normal point triggers `SOFT_RST` (clears only the interior playfield, redraws barriers, and resets tank positions while keeping the HUD/scores). When either player reaches 4 points, `game_over` is asserted instead—freezing the match on the final victory screen (with inputs locked via `freeze_input`) so players can see the gold victory flag. Pressing **Backspace** (`0x66`, `backspace_reg`) during `game_over` asserts `game_reset`, transitioning the main FSM to `INIT` → `HARD_RST` to reset all scores and start a new match.
 
 ---
 
@@ -107,7 +108,8 @@ flowchart TD
     SOFT_RST -->|"xcoor==157 && ycoor==117"| PATIENCE
 
     PATIENCE["PATIENCE<br/>Wait for next VGA frame;<br/>update frame dividers"]
-    PATIENCE -->|"frame_done == 1 && game_reset"| INIT
+    PATIENCE -->|"game_over == 1<br/>(wait for Backspace)"| PATIENCE
+    PATIENCE -->|"frame_done == 1 && game_reset<br/>(Backspace after game_over)"| INIT
     PATIENCE -->|"frame_done == 1 && hit_reset"| SOFT_RST
     PATIENCE -->|"frame_done == 0"| WAIT_MOVE
 
