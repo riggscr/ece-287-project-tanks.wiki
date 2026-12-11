@@ -88,3 +88,87 @@ Rather than redrawing all 19,200 virtual pixels every frame, the top-level FSM i
 3. **`BB_CLEANUP` → `RB_CLEANUP`:** Erases previous bullet coordinates back to the desert background color.
 4. **`BLUE_DRAW` → `BLUE_CLEANUP` → `RED_DRAW` → `RED_CLEANUP`:** Draws each tank's updated sprite and erases only the trailing edge pixels left behind by movement or rotation.
 5. **`BB_DRAW` → `RB_DRAW` → `FLAG_DRAW`:** Draws active bullets and refreshes the 8 HUD score flags, then returns to `PATIENCE`.
+---
+
+## 7. FSM Block Diagrams
+
+### 7.1 Main Top-Level FSM (`vga_driver_to_frame_buf.v`)
+
+```mermaid
+flowchart TD
+    RST(["rst == 0"]) --> HARD_RST
+    INIT["INIT<br/>Reset counters & flags"] --> HARD_RST
+    HARD_RST["HARD_RST<br/>Draw full 160x120 arena,<br/>border, title & barriers"]
+    HARD_RST -->|"idx_location < 19199"| HARD_RST
+    HARD_RST -->|"idx_location == 19199"| PATIENCE
+
+    SOFT_RST["SOFT_RST<br/>Redraw inner playfield<br/>& barriers (keep HUD)"]
+    SOFT_RST -->|"not at (157, 117)"| SOFT_RST
+    SOFT_RST -->|"xcoor==157 && ycoor==117"| PATIENCE
+
+    PATIENCE["PATIENCE<br/>Wait for next VGA frame;<br/>update frame dividers"]
+    PATIENCE -->|"frame_done == 1 && game_reset"| INIT
+    PATIENCE -->|"frame_done == 1 && hit_reset"| SOFT_RST
+    PATIENCE -->|"frame_done == 0"| WAIT_MOVE
+
+    WAIT_MOVE["WAIT_MOVE<br/>Wait for frame_done == 1"]
+    WAIT_MOVE -->|"frame_done == 0"| WAIT_MOVE
+    WAIT_MOVE -->|"frame_done == 1<br/>(no step ready)"| PATIENCE
+    WAIT_MOVE -->|"frame_done == 1<br/>(tank or bullet divider ready)"| WAIT_MOVE_1
+
+    WAIT_MOVE_1["WAIT_MOVE_1..4<br/>Pulse tank/bullet step enables;<br/>let entity FSMs compute moves"]
+    WAIT_MOVE_1 --> BB_CLEANUP
+
+    BB_CLEANUP["BB_CLEANUP -> RB_CLEANUP<br/>Erase previous bullet pixels"]
+    BB_CLEANUP --> BLUE_DRAW
+
+    BLUE_DRAW["BLUE_DRAW<br/>Draw blue tank sprite"]
+    BLUE_DRAW -->|"make_blue_box == 1"| BLUE_CLEANUP
+    BLUE_CLEANUP["BLUE_CLEANUP<br/>Erase trailing blue tank pixels"]
+    BLUE_CLEANUP -->|"blue_stop == 1"| RED_DRAW
+
+    RED_DRAW["RED_DRAW<br/>Draw red tank sprite"]
+    RED_DRAW -->|"make_red_box == 1"| RED_CLEANUP
+    RED_CLEANUP["RED_CLEANUP<br/>Erase trailing red tank pixels"]
+    RED_CLEANUP -->|"red_stop == 1"| BB_DRAW
+
+    BB_DRAW["BB_DRAW -> RB_DRAW<br/>Draw active bullet pixels"]
+    BB_DRAW --> FLAG_DRAW
+
+    FLAG_DRAW["FLAG_DRAW<br/>Refresh all 8 HUD score flags"]
+    FLAG_DRAW -->|"make_flags == 1"| PATIENCE
+```
+
+### 7.2 Red & Blue Tank FSM (`Red_Tank.v` / `Blue_Tank.v`)
+
+```mermaid
+flowchart LR
+    RST(["rst == 0 or<br/>game_reset == 1"]) --> START
+    START["START<br/>Init spawn (X, Y)<br/>& heading"] --> DONE
+
+    DONE["DONE<br/>Idle; erase = 0"]
+    DONE -->|"step_en_in_main == 0"| DONE
+    DONE -->|"step_en_in_main == 1"| KEY_SEL
+
+    KEY_SEL["KEY_SEL<br/>Handle CW/CCW rotation<br/>(with cooldown) & hit-spin"]
+    KEY_SEL -->|"dir_wire == 0"| DONE
+    KEY_SEL -->|"dir_wire != 0"| MOVE
+
+    MOVE["MOVE<br/>Check walls, other tank &<br/>barriers; step (X, Y) if clear"] --> DONE
+```
+
+### 7.3 Red & Blue Bullet FSM (`redbullet.v` / `bluebullet.v`)
+
+```mermaid
+flowchart LR
+    RST(["rst == 0 or<br/>game_reset == 1"]) --> DONE
+    START["START<br/>Clear bullet state"] --> DONE
+
+    DONE["DONE<br/>Idle; clear hit flags"]
+    DONE -->|"bullet_en_in_main == 0"| DONE
+    DONE -->|"bullet_en_in_main == 1"| FIRE
+
+    FIRE["FIRE<br/>If fire pressed & inactive,<br/>spawn at barrel tip if clear"] --> TRAVEL
+
+    TRAVEL["TRAVEL<br/>Check walls, barriers, tanks<br/>& opposing bullet; advance 1px<br/>or despawn & assert hit flag"] --> DONE
+```
