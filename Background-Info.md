@@ -1,0 +1,15 @@
+## Inspiration
+Our project is inspired by **Combat**, the classic 1977 tank battle game released for the Atari 2600. Our goal was to recreate its two-player tank combat experience directly in hardware on an FPGA.
+
+## Starter Modules & References
+To get our project up and running, we built upon the following open-source and course-provided Verilog modules:
+
+- **Dr. Peter Jamieson's Verilog VGA FPGA Modules (`VGA_ON_DE1_SOC_2024`):** Used as the foundation for driving VGA output and managing the frame buffer on the DE1-SoC board.
+  - [Download `VGA_ON_DE1_SOC_2024.zip`](https://github.com/riggscr/ece-287-project-tanks/releases/download/vga-starter-modules/VGA_ON_DE1_SOC_2024.zip)
+- **DinuDiana's Verilog PS/2 Keyboard Module:** Used as our reference and starting point for interfacing a PS/2 keyboard with the Altera/Intel DE1-SoC FPGA.
+  - [DinuDiana/PS2-keyboard on GitHub](https://github.com/DinuDiana/PS2-keyboard)
+
+## Hardware & Development Tools
+- **DE1-SoC FPGA Board:** Terasic DE1-SoC development board used to synthesize, program, and run the hardware game design.
+- **Quartus Lite:** Intel Quartus Prime Lite Edition used for Verilog development, compilation, pin assignment, and FPGA programming.
+- **Windows 11:** Host operating system used for our development environment.
