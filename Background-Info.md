@@ -18,3 +18,4 @@ To get our project up and running, we built upon the following open-source and c
 - **DE1-SoC FPGA Board:** Terasic DE1-SoC development board used to synthesize, program, and run the hardware game design.
 - **Quartus Lite:** Intel Quartus Prime Lite Edition used for Verilog development, compilation, pin assignment, and FPGA programming.
 - **Windows 11:** Host operating system used for our development environment.
+- **Antigravity CLI:** Used as an AI-assisted debugger and tedious code helper to troubleshoot Verilog issues and streamline repetitive hardware coding tasks.
