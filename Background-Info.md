@@ -21,3 +21,4 @@ To get our project up and running, we built upon the following open-source and c
 - **Quartus Lite:** Intel Quartus Prime Lite Edition used for Verilog development, compilation, pin assignment, and FPGA programming.
 - **Windows 11:** Host operating system used for our development environment.
 - **Antigravity CLI:** Used as an AI-assisted debugger and tedious code helper to troubleshoot Verilog issues and streamline repetitive hardware coding tasks.
+- **Verilator:** Used for fast, on-the-fly Verilog testing and Quartus VGA simulation without needing to recompile and flash the DE1-SoC board for every change.
