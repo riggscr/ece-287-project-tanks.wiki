@@ -13,7 +13,6 @@ We successfully synthesized, programmed, and tested our 2-player Verilog tank ba
 - **Frame & Movement Cadence:** Tuned tank and bullet update rates using `TANK_FRAME_DIV` and `BULLET_FRAME_DIV` alongside pending input latches so brief key presses still register cleanly.
 
 ## Known Limitations
-- ## Known Limitations
 * **No Bullet Ricochet:** Projectiles do not bounce or reflect off arena walls or barriers; instead, bullets terminate upon striking a boundary, tank, or opposing projectile. We scoped out ricochet physics to keep collision checks and projectile state updates deterministic within frame timing constraints.
 * **No Starting Menu:** The game does not include a title or mode-selection menu screen. Once reset is released (`SW[0]`), the arena initializes directly into active gameplay with the `"tanks!"` banner displayed in the top HUD strip.
 * **Single Arena Map:** Matches are played on a single fixed arena layout rather than supporting multiple selectable maps or stage layouts. We focused on getting reliable 8-directional movement, sprite cleanup, hit detection, and flag scoring working cleanly on one well-tested arena first.
