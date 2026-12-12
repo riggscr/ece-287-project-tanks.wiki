@@ -1,9 +1,13 @@
 ## Citations
 
 - **Lab & Hardware Environment:** Developed and tested in Miami University's Department of Electrical and Computer Engineering (ECE) digital systems laboratory environment using Quartus Prime and FPGA hardware.
-- **PS/2 Keyboard Reference:** Adapted PS/2 keyboard interfacing concepts from [DinuDiana/PS2-keyboard](https://github.com/DinuDiana/PS2-keyboard) on GitHub.
+- **PS/2 Keyboard & Submodules:** Adapted PS/2 keyboard interfacing and supporting modules (`ps2`, `SIPO`, `verificare`, and `latch_D_ck`) from [DinuDiana/PS2-keyboard](https://github.com/DinuDiana/PS2-keyboard) on GitHub.
 - **AI Assistance:** Used Google Gemini to help structure project documentation, debug issues, explain Verilog signal/state behavior, and review wiki drafts; all hardware integration and testing were verified by the team.
 - **VGA Skeleton Code:** Special thanks to Dr. Peter Jamieson for providing the VGA frame driver skeleton code.
+
+#### Highlighted Changes in `ps2.v` (DinuDiana PS/2-Keyboard)
+<img width="1327" height="768" alt="image" src="https://github.com/user-attachments/assets/d56b45ca-455e-4b0a-aacb-5746c1b2c25b" />
+
 
 #### Modules from Dr. Peter Jamieson's VGA Starter Code (`VGA_ON_DE1_SOC_2024`)
 - `vga_driver.v` — 640 × 480 VGA timing and sync generator (`VGA_HS`, `VGA_VS`, `VGA_CLK`, `active_pixels`, `frame_done`, `x`, `y`)
